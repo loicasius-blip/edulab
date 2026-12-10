@@ -1,0 +1,353 @@
+{
+ "meta": {
+  "title": "Triangle rectangle et médiane",
+  "grade": "3e",
+  "topic": "Géométrie plane",
+  "mode": "animation",
+  "speechRate": -5,
+  "problem": "ABC rectangle en B, AB = 3 cm, BC = 4 cm, M milieu de [AC]",
+  "answer": "AC = 5 cm, BM = 2,5 cm"
+ },
+ "intro": [
+  {
+   "show": "Le triangle $ABC$ est rectangle en $B$, avec $AB=3$ cm et $BC=4$ cm.",
+   "say": "Le triangle ABC est rectangle en B, avec AB = 3 cm et BC = 4 cm."
+  },
+  {
+   "show": "Le point $M$ est le milieu de $[AC]$.",
+   "say": "Le point M est le milieu du segment AC."
+  },
+  {
+   "show": "Calculer $AC$, puis $BM$.",
+   "say": "Calculer AC, puis BM."
+  }
+ ],
+ "figure": {
+  "type": "plane2d",
+  "points": {
+   "A": [
+    0,
+    3
+   ],
+   "B": [
+    0,
+    0
+   ],
+   "C": [
+    4,
+    0
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "C",
+    "A"
+   ]
+  ],
+  "extra": [
+   {
+    "name": "M",
+    "mid": [
+     "A",
+     "C"
+    ]
+   }
+  ],
+  "marks": [
+   {
+    "op": "rt",
+    "v": "B",
+    "a": "A",
+    "b": "C"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Longueur AC",
+   "short": "AC",
+   "goal": "Calculer $AC$",
+   "beats": [
+    {
+     "say": "Commençons par la longueur AC. C'est le côté le plus long, en face de l'angle droit : on l'appelle l'hypoténuse.",
+     "do": [
+      {
+       "fig": "seg",
+       "a": "A",
+       "b": "C",
+       "role": "key",
+       "at": "hypoténuse"
+      },
+      {
+       "write": "$AC$ est l'hypoténuse",
+       "at": "appelle"
+      }
+     ]
+    },
+    {
+     "say": "Comme le triangle est rectangle en B, on utilise le théorème de Pythagore : AC² = AB² + BC².",
+     "do": [
+      {
+       "write": "$AC^2=AB^2+BC^2$",
+       "at": "Pythagore"
+      },
+      {
+       "tip": "Triangle **rectangle** : pense à **Pythagore**",
+       "at": "théorème",
+       "hold": 5
+      }
+     ]
+    },
+    {
+     "say": "On remplace par les valeurs : AC² = 3² + 4² = 9 + 16 = 25.",
+     "do": [
+      {
+       "write": "$AC^2=3^2+4^2=9+16=25$",
+       "at": "remplace"
+      }
+     ]
+    },
+    {
+     "say": "La longueur AC est donc la racine carrée de 25, c'est-à-dire 5 centimètres.",
+     "do": [
+      {
+       "write": "!!$AC=\\sqrt{25}=5$ cm!!",
+       "at": "racine"
+      },
+      {
+       "emph": "last",
+       "text": "AC = 5 cm",
+       "at": "centimètres"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Longueur BM",
+   "short": "BM",
+   "goal": "Calculer $BM$",
+   "beats": [
+    {
+     "say": "Passons à BM. Traçons le segment qui relie B au milieu M : c'est ce qu'on appelle une médiane.",
+     "do": [
+      {
+       "fig": "seg",
+       "a": "B",
+       "b": "M",
+       "role": "key",
+       "at": "Traçons"
+      },
+      {
+       "write": "$M$ milieu de $[AC]$",
+       "at": "milieu"
+      }
+     ]
+    },
+    {
+     "say": "Voici une propriété très utile : dans un triangle rectangle, la médiane issue de l'angle droit mesure la moitié de l'hypoténuse.",
+     "do": [
+      {
+       "tip": "Triangle rectangle : **médiane** = moitié de l'**hypoténuse**",
+       "at": "propriété",
+       "hold": 6
+      }
+     ]
+    },
+    {
+     "say": "Ici, BM = AC ÷ 2, donc 5 ÷ 2, ce qui fait 2,5 centimètres.",
+     "do": [
+      {
+       "write": "$BM=\\dfrac{AC}{2}=\\dfrac{5}{2}=2{,}5$ cm",
+       "at": "donc"
+      },
+      {
+       "emph": "last",
+       "text": "BM = 2,5 cm",
+       "at": "fait"
+      }
+     ]
+    },
+    {
+     "say": "On peut le voir sur la figure : le point M est à la même distance des trois sommets A, B et C.",
+     "do": [
+      {
+       "fig": "seg",
+       "a": "M",
+       "b": "A",
+       "role": "aux",
+       "dash": true,
+       "at": "figure"
+      },
+      {
+       "fig": "seg",
+       "a": "M",
+       "b": "C",
+       "role": "aux",
+       "dash": true,
+       "at": "même"
+      },
+      {
+       "write": "$MA=MB=MC=2{,}5$ cm",
+       "at": "trois"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pourquoi ?",
+   "short": "Pourquoi",
+   "goal": "Un triangle célèbre",
+   "beats": [
+    {
+     "say": "Remarque : les côtés 3, 4 et 5 forment un triplet pythagoricien. C'est un triangle rectangle très célèbre, que l'on retrouve souvent dans les exercices.",
+     "do": [
+      {
+       "write": "$3^2+4^2=5^2$",
+       "at": "triplet"
+      },
+      {
+       "tip": "Retiens le triplet **3 – 4 – 5**",
+       "at": "célèbre",
+       "hold": 5
+      }
+     ]
+    },
+    {
+     "say": "Pour s'en convaincre, on peut utiliser la réciproque de Pythagore : si le carré du plus grand côté est égal à la somme des carrés des deux autres, alors le triangle est rectangle.",
+     "do": [
+      {
+       "write": "$25=9+16$ : rectangle",
+       "at": "réciproque"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Aire",
+   "short": "Aire",
+   "goal": "Calculer l'aire",
+   "beats": [
+    {
+     "say": "Pour finir, calculons l'aire du triangle. C'est la base fois la hauteur, divisé par 2, soit 3 fois 4 divisé par 2.",
+     "do": [
+      {
+       "fig": "poly",
+       "pts": [
+        "A",
+        "B",
+        "C"
+       ],
+       "role": "tri",
+       "at": "aire"
+      },
+      {
+       "write": "$\\mathcal{A}=\\dfrac{3\\times 4}{2}$",
+       "at": "fois"
+      }
+     ]
+    },
+    {
+     "say": "L'aire du triangle ABC est donc de 6 centimètres carrés.",
+     "do": [
+      {
+       "write": "!!$\\mathcal{A}=6$ cm$^2$!!",
+       "at": "donc"
+      },
+      {
+       "emph": "last",
+       "text": "6 cm²",
+       "at": "carrés"
+      }
+     ]
+    },
+    {
+     "say": "Pour résumer : AC mesure 5 centimètres, BM mesure 2,5 centimètres, et l'aire du triangle est de 6 centimètres carrés. Retiens bien la propriété de la médiane : elle te fera gagner du temps.",
+     "do": [
+      {
+       "tip": "**AC = 5 cm** · **BM = 2,5 cm** · **aire = 6 cm$^2$**",
+       "at": "résumer",
+       "hold": 7
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "verifications": [
+  {
+   "label": "AC par Pythagore",
+   "type": "valeur",
+   "expr": "sqrt(3^2+4^2)",
+   "vaut": "5",
+   "nom": "AC",
+   "affiche": "AC=\\sqrt{25}=5"
+  },
+  {
+   "label": "somme des carrés",
+   "type": "valeur",
+   "expr": "3^2+4^2",
+   "vaut": "25",
+   "affiche": "9+16=25"
+  },
+  {
+   "label": "distance AC avec les coordonnées de la figure",
+   "type": "distance",
+   "A": [
+    0,
+    3
+   ],
+   "B": [
+    4,
+    0
+   ],
+   "vaut": "5"
+  },
+  {
+   "label": "BM = AC / 2",
+   "type": "numerique",
+   "expr": "5/2",
+   "vaut": "2.5",
+   "tol": 1e-09,
+   "nom": "BM",
+   "affiche": "2{,}5"
+  },
+  {
+   "label": "M milieu de [AC] : distance BM avec les coordonnées",
+   "type": "distance",
+   "A": [
+    0,
+    0
+   ],
+   "B": [
+    2,
+    1.5
+   ],
+   "vaut": "5/2"
+  },
+  {
+   "label": "triplet 3-4-5",
+   "type": "egal",
+   "a": "3^2+4^2",
+   "b": "5^2",
+   "affiche": "3^2+4^2=5^2"
+  },
+  {
+   "label": "aire du triangle",
+   "type": "valeur",
+   "expr": "3*4/2",
+   "vaut": "6",
+   "affiche": "\\mathcal{A}=6"
+  }
+ ]
+}

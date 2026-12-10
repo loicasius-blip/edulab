@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "title": "Test de la voix et du rendu",
+  "grade": "test",
+  "topic": "Diagnostic",
+  "mode": "tableau",
+  "style": "chalk",
+  "problem": "2x = 8",
+  "answer": "x = 4"
+ },
+ "intro": [
+  {
+   "show": "Résoudre $2x=8$.",
+   "say": "Résoudre 2x = 8."
+  }
+ ],
+ "scenes": [
+  {
+   "title": "Test",
+   "short": "Test",
+   "goal": "Résoudre $2x=8$",
+   "beats": [
+    {
+     "say": "Bonjour les élèves ! Pour résoudre 2x = 8, on divise les deux côtés par 2.",
+     "do": [
+      {
+       "write": "$x=\\dfrac{8}{2}=4$",
+       "at": "divise"
+      }
+     ]
+    },
+    {
+     "say": "Donc x est égal à 4, et la racine carrée de 16 vaut aussi 4.",
+     "do": [
+      {
+       "write": "!!$x=4$!!",
+       "at": "Donc"
+      },
+      {
+       "emph": "last",
+       "text": "x = 4"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "verifications": [
+  {
+   "label": "2x = 8",
+   "type": "equation",
+   "eq": "2*x=8",
+   "solutions": [
+    "4"
+   ],
+   "affiche": "x=4"
+  }
+ ]
+}

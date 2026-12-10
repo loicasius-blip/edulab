@@ -1,0 +1,328 @@
+{
+ "meta": {
+  "title": "Résoudre une équation du premier degré",
+  "grade": "4e",
+  "topic": "Équations",
+  "mode": "tableau",
+  "style": "whiteboard",
+  "speechRate": -5,
+  "problem": "Résoudre 5x − 7 = 3x + 9",
+  "answer": "x = 8"
+ },
+ "intro": [
+  {
+   "show": "Résoudre l'équation $5x-7=3x+9$.",
+   "say": "Résoudre l'équation 5x − 7 = 3x + 9."
+  },
+  {
+   "show": "Puis vérifier le résultat.",
+   "say": "Puis vérifier le résultat."
+  }
+ ],
+ "scenes": [
+  {
+   "title": "Le principe",
+   "short": "Principe",
+   "goal": "Une balance en équilibre",
+   "beats": [
+    {
+     "say": "Résoudre une équation, c'est chercher la valeur de x qui rend les deux côtés égaux. Imagine une balance en équilibre : ce que tu fais d'un côté, tu dois le faire de l'autre.",
+     "do": [
+      {
+       "write": "On cherche $x$ pour que les deux côtés soient égaux",
+       "at": "chercher"
+      },
+      {
+       "tip": "Une équation, c'est une **balance** en équilibre",
+       "at": "balance",
+       "hold": 6
+      }
+     ]
+    },
+    {
+     "say": "Notre but est d'isoler x, c'est-à-dire de le laisser tout seul d'un côté. Pour cela, on regroupe les x d'un côté, et les nombres de l'autre.",
+     "do": [
+      {
+       "write": "But : $x=\\ldots$",
+       "at": "isoler"
+      }
+     ]
+    },
+    {
+     "say": "Commençons par retirer 3x des deux côtés. À gauche, 5x moins 3x donne 2x. À droite, il ne reste que 9.",
+     "do": [
+      {
+       "write": "$5x-7-3x=3x+9-3x$",
+       "at": "retirer"
+      },
+      {
+       "write": "$2x-7=9$",
+       "at": "donne"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Isoler x",
+   "short": "Isoler x",
+   "goal": "Partons de $2x-7=9$",
+   "beats": [
+    {
+     "say": "Ensuite, on ajoute 7 des deux côtés, pour faire disparaître le moins 7. On obtient 2x égale 16.",
+     "do": [
+      {
+       "write": "$2x-7+7=9+7$",
+       "at": "ajoute"
+      },
+      {
+       "write": "$2x=16$",
+       "at": "obtient"
+      }
+     ]
+    },
+    {
+     "say": "Enfin, on divise les deux côtés par 2. Et on trouve que x est égal à 8.",
+     "do": [
+      {
+       "write": "$x=\\frac{16}{2}$",
+       "at": "divise"
+      },
+      {
+       "write": "!!$x=8$!!",
+       "at": "trouve"
+      },
+      {
+       "emph": "last",
+       "text": "x = 8",
+       "at": "trouve"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vérification",
+   "short": "Vérifier",
+   "goal": "Tester avec $x=8$",
+   "beats": [
+    {
+     "say": "Mais est-on sûr de notre résultat ? Pour en être certain, on vérifie : on remplace x par 8 dans chaque côté de l'équation de départ.",
+     "do": [
+      {
+       "tip": "On **vérifie** toujours !",
+       "at": "vérifie",
+       "hold": 5
+      }
+     ]
+    },
+    {
+     "say": "Côté gauche : 5 fois 8, moins 7.",
+     "do": [
+      {
+       "write": "Côté gauche :",
+       "role": "note",
+       "at": "gauche"
+      },
+      {
+       "write": "$5\\times 8-7=40-7=33$",
+       "at": "fois"
+      }
+     ]
+    },
+    {
+     "say": "Maintenant, le côté droit : 3 fois 8, plus 9.",
+     "do": [
+      {
+       "write": "Côté droit :",
+       "role": "note",
+       "at": "droit"
+      },
+      {
+       "write": "$3\\times 8+9=24+9=33$",
+       "at": "fois"
+      }
+     ]
+    },
+    {
+     "say": "Les deux côtés valent 33. Ils sont égaux, donc 8 est bien la solution de l'équation.",
+     "do": [
+      {
+       "write": "!!Les deux côtés valent $33$ !!",
+       "at": "égaux"
+      },
+      {
+       "emph": "last",
+       "text": "Bravo !",
+       "at": "solution"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "À toi de jouer",
+   "short": "Exemple 2",
+   "goal": "$4x+5=2x-3$",
+   "beats": [
+    {
+     "say": "Attention à une erreur très fréquente : quand on retire 2x à gauche, il faut aussi le retirer à droite. On fait toujours la même opération des deux côtés.",
+     "do": [
+      {
+       "tip": "Même opération des **deux** côtés",
+       "at": "toujours",
+       "hold": 5
+      }
+     ]
+    },
+    {
+     "say": "Essayons avec 4x + 5 = 2x − 3. On retire 2x des deux côtés, ce qui donne 2x + 5 = −3.",
+     "do": [
+      {
+       "write": "$4x+5-2x=2x-3-2x$",
+       "at": "retire"
+      },
+      {
+       "write": "$2x+5=-3$",
+       "at": "donne"
+      }
+     ]
+    },
+    {
+     "say": "Puis on retire 5 des deux côtés : 2x égale moins 8. Et enfin, on divise par 2 : x égale moins 4.",
+     "do": [
+      {
+       "write": "$2x=-8$",
+       "at": "retire"
+      },
+      {
+       "write": "!!$x=-4$!!",
+       "at": "enfin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vérifier x = −4",
+   "short": "Vérifier",
+   "goal": "Avec $x=-4$",
+   "beats": [
+    {
+     "say": "Vérifions avec moins 4. À gauche, 4 fois moins 4, plus 5, cela fait moins 11.",
+     "do": [
+      {
+       "write": "$4\\times(-4)+5=-16+5=-11$",
+       "at": "gauche"
+      }
+     ]
+    },
+    {
+     "say": "À droite, 2 fois moins 4, moins 3, cela fait aussi moins 11. C'est égal : la solution est correcte.",
+     "do": [
+      {
+       "write": "$2\\times(-4)-3=-8-3=-11$",
+       "at": "droite"
+      },
+      {
+       "emph": "last",
+       "text": "Correct !",
+       "at": "correcte"
+      }
+     ]
+    },
+    {
+     "say": "À retenir : on isole x en faisant la même chose des deux côtés, et on vérifie toujours son résultat en remplaçant x par la solution.",
+     "do": [
+      {
+       "tip": "**Isoler** puis **vérifier** !",
+       "at": "retenir",
+       "hold": 6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "verifications": [
+  {
+   "label": "solution de l'équation principale",
+   "type": "equation",
+   "eq": "5*x-7=3*x+9",
+   "solutions": [
+    "8"
+   ],
+   "affiche": "x=8"
+  },
+  {
+   "label": "étape : retirer 3x à gauche",
+   "type": "egal",
+   "a": "5*x-7-3*x",
+   "b": "2*x-7"
+  },
+  {
+   "label": "étape : 2x = 16",
+   "type": "equation",
+   "eq": "2*x=16",
+   "solutions": [
+    "8"
+   ],
+   "affiche": "2x=16"
+  },
+  {
+   "label": "côté gauche pour x = 8",
+   "type": "valeur",
+   "expr": "5*8-7",
+   "vaut": "33",
+   "affiche": "40-7=33"
+  },
+  {
+   "label": "côté droit pour x = 8",
+   "type": "valeur",
+   "expr": "3*8+9",
+   "vaut": "33",
+   "affiche": "24+9=33"
+  },
+  {
+   "label": "second exemple : 4x + 5 = 2x − 3",
+   "type": "equation",
+   "eq": "4*x+5=2*x-3",
+   "solutions": [
+    "-4"
+   ],
+   "affiche": "x=-4"
+  },
+  {
+   "label": "second exemple : étape 2x + 5 = −3",
+   "type": "equation",
+   "eq": "2*x+5=-3",
+   "solutions": [
+    "-4"
+   ],
+   "affiche": "2x+5=-3"
+  },
+  {
+   "label": "second exemple : étape 2x = −8",
+   "type": "equation",
+   "eq": "2*x=-8",
+   "solutions": [
+    "-4"
+   ],
+   "affiche": "2x=-8"
+  },
+  {
+   "label": "vérification gauche pour x = −4",
+   "type": "valeur",
+   "expr": "4*(-4)+5",
+   "vaut": "-11",
+   "affiche": "-16+5=-11"
+  },
+  {
+   "label": "vérification droite pour x = −4",
+   "type": "valeur",
+   "expr": "2*(-4)-3",
+   "vaut": "-11",
+   "affiche": "-8-3=-11"
+  }
+ ]
+}
