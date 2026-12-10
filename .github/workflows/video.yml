@@ -24,7 +24,7 @@ on:
           - fr-FR-EloiseNeural
           - fr-FR-VivienneMultilingualNeural
           - fr-FR-RemyMultilingualNeural
-        default: fr-FR-DeniseNeural
+        default: default: fr-FR-HenriNeural
   push:
     paths:
       - "exercices/**"
@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 120
     env:
       VOIX: ${{ inputs.voix || 'edge' }}
-      EDGE_VOICE: ${{ inputs.voix_edge || 'fr-FR-DeniseNeural' }}
+      EDGE_VOICE: ${{ inputs.voix_edge || 'fr-FR-HenriNeural' }}
       EXO_SAISI: ${{ inputs.exercice }}
     steps:
       - uses: actions/checkout@v4
