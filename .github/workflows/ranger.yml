@@ -1,0 +1,39 @@
+name: Remettre les fichiers en ordre
+
+# À lancer UNE SEULE FOIS : range les fichiers EduLab-FR dans les bons dossiers.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ranger:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ranger les fichiers
+        run: |
+          mkdir -p edulab-fr/overlay edulab-fr/tests exercices
+          deplacer() { if [ -f "$1" ] && [ ! -e "$2" ]; then git mv "$1" "$2" && echo "rangé : $1 -> $2"; fi; return 0; }
+          for f in speak.mjs pron.py; do deplacer "$f" "edulab-fr/overlay/$f"; done
+          for f in parole.test.mjs test_tts_fr.py test_verifier.py; do deplacer "$f" "edulab-fr/tests/$f"; done
+          for f in appliquer_fr.py pipeline.py verifier.py prononciations.json LISEZMOI.md; do deplacer "$f" "edulab-fr/$f"; done
+          for f in diagnostic.json exemple-animation-geometrie.json exemple-tableau-equation.json; do deplacer "$f" "exercices/$f"; done
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -q -m "Remise en ordre des fichiers EduLab-FR"
+            git push
+            echo "Rangement terminé."
+          else
+            echo "Rien à ranger : tout est déjà en place."
+          fi
+
+      - name: Vérifier que tout est en place
+        run: |
+          for f in edulab-fr/overlay/speak.mjs edulab-fr/overlay/pron.py edulab-fr/tests/parole.test.mjs edulab-fr/tests/test_tts_fr.py edulab-fr/tests/test_verifier.py edulab-fr/appliquer_fr.py edulab-fr/pipeline.py edulab-fr/verifier.py edulab-fr/prononciations.json exercices/diagnostic.json exercices/exemple-animation-geometrie.json exercices/exemple-tableau-equation.json skills/edu-math-video/lesson/scripts/make.mjs; do
+            if [ -f "$f" ]; then echo "OK      $f"; else echo "MANQUE  $f"; missing=1; fi
+          done
+          exit ${missing:-0}
