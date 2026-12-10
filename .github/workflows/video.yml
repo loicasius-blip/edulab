@@ -24,7 +24,7 @@ on:
           - fr-FR-EloiseNeural
           - fr-FR-VivienneMultilingualNeural
           - fr-FR-RemyMultilingualNeural
-        default: default: fr-FR-HenriNeural
+        default: fr-FR-HenriNeural
   push:
     paths:
       - "exercices/**"
