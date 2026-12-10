@@ -1,0 +1,113 @@
+name: Vidéo pédagogique
+
+# Déclenchement :
+#  - automatique : dès qu'un fichier est ajouté ou modifié dans le dossier exercices/
+#  - manuel      : onglet Actions > « Vidéo pédagogique » > Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      exercice:
+        description: "Fichier de l'exercice (ex. exercices/diagnostic.json)"
+        required: true
+        default: exercices/diagnostic.json
+      voix:
+        description: "Moteur de voix (edge = voix naturelle gratuite ; espeak = voix robotique de secours)"
+        type: choice
+        options: [edge, espeak]
+        default: edge
+      voix_edge:
+        description: "Voix française (moteur edge)"
+        type: choice
+        options:
+          - fr-FR-DeniseNeural
+          - fr-FR-HenriNeural
+          - fr-FR-EloiseNeural
+          - fr-FR-VivienneMultilingualNeural
+          - fr-FR-RemyMultilingualNeural
+        default: fr-FR-DeniseNeural
+  push:
+    paths:
+      - "exercices/**"
+
+permissions:
+  contents: read
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      VOIX: ${{ inputs.voix || 'edge' }}
+      EDGE_VOICE: ${{ inputs.voix_edge || 'fr-FR-DeniseNeural' }}
+      EXO_SAISI: ${{ inputs.exercice }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Quels exercices traiter ?
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "$EXO_SAISI" > liste.txt
+          else
+            git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- 'exercices/*.json' > liste.txt || true
+          fi
+          sed -i '/^$/d' liste.txt
+          head -n 5 liste.txt > liste5.txt && mv liste5.txt liste.txt
+          echo "Exercices à traiter :"; cat liste.txt
+          test -s liste.txt || { echo "Aucun fichier .json d'exercice trouvé."; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils (ffmpeg, voix, calcul formel)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng
+          python -m pip install --quiet edge-tts sympy requests
+
+      - name: Tests automatiques de l'adaptation française
+        run: |
+          node --test edulab-fr/tests/*.test.mjs
+          python -m unittest discover -s edulab-fr/tests -p "test_*.py"
+
+      - name: Préparer le moteur vidéo français
+        run: |
+          python edulab-fr/appliquer_fr.py
+          cd build/edu-math-video/lesson
+          npm install --no-audit --no-fund --loglevel=error
+          npx playwright install --with-deps chromium
+
+      - name: Produire les vidéos
+        run: |
+          echo "voix = $VOIX"
+          code=0
+          while IFS= read -r f; do
+            echo "::group::$f"
+            python edulab-fr/pipeline.py "$f" --voix "$VOIX" || code=1
+            echo "::endgroup::"
+          done < liste.txt
+          exit $code
+
+      - name: Résumé
+        if: always()
+        run: |
+          for r in sorties/*/rapport.txt; do
+            [ -f "$r" ] || continue
+            { echo '```'; cat "$r"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Mettre les vidéos à disposition (artefact téléchargeable)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_number }}
+          path: sorties
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: warn
