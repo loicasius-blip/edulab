@@ -150,6 +150,9 @@ PATCHES = [
     ("lesson/engine/themes.css", '"LXGW WenKai"', '"Patrick Hand","LXGW WenKai"'),
     ("lesson/engine/themes.css", '"ZCOOL KuaiLe"', '"Patrick Hand","ZCOOL KuaiLe"'),
     ("lesson/engine/themes.js", "<b>PART <span data-part>", "<b>PARTIE <span data-part>"),
+    # ---- correctif : la lueur (filtre SVG) rendait invisibles les segments parfaitement verticaux ou horizontaux
+    ("lesson/engine/themes.js", '<filter id="svGlow" x="-30%" y="-30%" width="160%" height="160%">',
+                                '<filter id="svGlow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1100" height="900">'),
     # ---- navigateur : chemin personnalisé possible (tests locaux)
     ("lesson/scripts/browser.mjs", "export async function launch() {\n",
      "export async function launch() {\n"
