@@ -1,0 +1,577 @@
+{
+ "meta": {
+  "title": "Brevet : Pythagore et Thalès",
+  "grade": "3e",
+  "topic": "Exercice type brevet",
+  "mode": "animation",
+  "speechRate": -5,
+  "problem": "ABC avec D, E, M, N : triangle rectangle, droites parallèles, Thalès",
+  "answer": "ABC rectangle en C ; (BC)//(DE) ; DE = 2,4 cm ; (MN)//(BC)"
+ },
+ "intro": [
+  {
+   "show": "Unité : le centimètre. Les points $C$, $D$, $A$ sont alignés, ainsi que $B$, $E$, $A$.",
+   "say": "L'unité de longueur est le centimètre. Les points C, D et A sont alignés, ainsi que les points B, E et A."
+  },
+  {
+   "show": "$(DE)\\perp(AD)$",
+   "say": "La droite D E est perpendiculaire à la droite A D."
+  },
+  {
+   "show": "$AB=6{,}25$ ; $AC=5$ ; $BC=3{,}75$ ; $AD=3{,}2$",
+   "say": "On donne : A B vaut 6,25 ; A C vaut 5 ; B C vaut 3,75 ; et A D vaut 3,2."
+  },
+  {
+   "show": "$M\\in[AC]$ et $N\\in[AB]$, avec $AM=4$ et $AN=5$.",
+   "say": "Le point M est sur le segment A C, et le point N sur le segment A B, avec A M égale 4 et A N égale 5."
+  },
+  {
+   "show": "1. Montrer que $ABC$ est rectangle, puis $(BC)\\parallel(DE)$. 2. Calculer $DE$. 3. $(MN)\\parallel(BC)$ ?",
+   "say": "Questions : un, montrer que le triangle ABC est rectangle, puis que les droites B C et D E sont parallèles. Deux, calculer D E. Trois, les droites M N et B C sont-elles parallèles ?"
+  }
+ ],
+ "figure": {
+  "type": "plane2d",
+  "points": {
+   "A": [
+    5,
+    0
+   ],
+   "B": [
+    0,
+    3.75
+   ],
+   "C": [
+    0,
+    0
+   ]
+  },
+  "edges": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "C",
+    "A"
+   ]
+  ],
+  "extra": [
+   {
+    "name": "D",
+    "pos": [
+     1.8,
+     0
+    ]
+   },
+   {
+    "name": "E",
+    "pos": [
+     1.8,
+     2.4
+    ]
+   },
+   {
+    "name": "M",
+    "pos": [
+     1,
+     0
+    ]
+   },
+   {
+    "name": "N",
+    "pos": [
+     1,
+     3
+    ]
+   }
+  ],
+  "given": [
+   [
+    "D",
+    "E"
+   ]
+  ],
+  "marks": [
+   {
+    "op": "rt",
+    "v": "D",
+    "a": "A",
+    "b": "E"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Question 1.a",
+   "short": "1.a",
+   "goal": "Triangle rectangle",
+   "beats": [
+    {
+     "say": "Question un, a. Il faut montrer que le triangle ABC est rectangle. On connaît ses trois côtés, et le plus long est le côté AB. On va donc utiliser la réciproque du théorème de Pythagore.",
+     "do": [
+      {
+       "fig": "seg",
+       "a": "A",
+       "b": "B",
+       "role": "key",
+       "hold": 14,
+       "at": "plus long"
+      },
+      {
+       "write": "Dans $ABC$, le plus grand côté est $[AB]$",
+       "at": "réciproque"
+      }
+     ]
+    },
+    {
+     "say": "D'une part, AB au carré égale 6,25 au carré, ce qui fait 39,0625.",
+     "do": [
+      {
+       "write": "$AB^2=6{,}25^2=39{,}0625$",
+       "at": "D'une part"
+      }
+     ]
+    },
+    {
+     "say": "D'autre part, AC au carré plus BC au carré égale 5 au carré plus 3,75 au carré, c'est-à-dire 25 plus 14,0625, soit 39,0625.",
+     "do": [
+      {
+       "write": "$AC^2+BC^2=5^2+3{,}75^2$",
+       "at": "D'autre part"
+      },
+      {
+       "write": "$=25+14{,}0625=39{,}0625$",
+       "at": "c'est-à-dire"
+      }
+     ]
+    },
+    {
+     "say": "On constate que AB au carré est égal à AC au carré plus BC au carré. D'après la réciproque du théorème de Pythagore, le triangle ABC est rectangle en C.",
+     "do": [
+      {
+       "write": "$AB^2=AC^2+BC^2$",
+       "at": "constate"
+      },
+      {
+       "fig": "rt",
+       "v": "C",
+       "a": "A",
+       "b": "B",
+       "at": "rectangle"
+      },
+      {
+       "write": "!!$ABC$ est rectangle en $C$!!",
+       "at": "rectangle"
+      },
+      {
+       "emph": "last",
+       "text": "ABC rectangle en C",
+       "at": "rectangle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Question 1.b",
+   "short": "1.b",
+   "goal": "Droites parallèles",
+   "beats": [
+    {
+     "say": "Question un, b. Comme ABC est rectangle en C, les droites BC et AC sont perpendiculaires. Et comme les points C, D et A sont alignés, la droite AC est aussi la droite AD.",
+     "do": [
+      {
+       "fig": "seg",
+       "a": "B",
+       "b": "C",
+       "role": "key",
+       "hold": 9,
+       "at": "perpendiculaires"
+      },
+      {
+       "write": "$(BC)\\perp(AC)$ et $(AC)=(AD)$",
+       "at": "perpendiculaires"
+      }
+     ]
+    },
+    {
+     "say": "Par ailleurs, l'énoncé nous dit que la droite DE est perpendiculaire à la droite AD.",
+     "do": [
+      {
+       "fig": "seg",
+       "a": "D",
+       "b": "E",
+       "role": "key",
+       "hold": 8,
+       "at": "énoncé"
+      },
+      {
+       "write": "$(DE)\\perp(AD)$",
+       "at": "perpendiculaire"
+      }
+     ]
+    },
+    {
+     "say": "Les droites BC et DE sont donc perpendiculaires à une même droite. Or, si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles. Donc BC et DE sont parallèles.",
+     "do": [
+      {
+       "fig": "par",
+       "a": "B",
+       "b": "C",
+       "role": "key",
+       "n": 1,
+       "at": "même droite"
+      },
+      {
+       "fig": "par",
+       "a": "D",
+       "b": "E",
+       "role": "key",
+       "n": 1,
+       "at": "même droite"
+      },
+      {
+       "write": "Perpendiculaires à une même droite",
+       "at": "Or"
+      },
+      {
+       "write": "!!$(BC)\\parallel(DE)$!!",
+       "at": "Donc"
+      },
+      {
+       "emph": "last",
+       "text": "(BC) ∥ (DE)",
+       "at": "Donc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Question 2",
+   "short": "2",
+   "goal": "Calcul de DE",
+   "beats": [
+    {
+     "say": "Question deux. Calculons DE. Dans le triangle ABC, le point D est sur la droite AC, le point E est sur la droite AB, et les droites DE et BC sont parallèles. On peut donc appliquer le théorème de Thalès.",
+     "do": [
+      {
+       "fig": "poly",
+       "pts": [
+        "A",
+        "D",
+        "E"
+       ],
+       "role": "tri",
+       "at": "Calculons"
+      },
+      {
+       "write": "$(DE)\\parallel(BC)$ dans $ABC$",
+       "at": "parallèles"
+      }
+     ]
+    },
+    {
+     "say": "D'après le théorème de Thalès, AD sur AC égale AE sur AB égale DE sur BC.",
+     "do": [
+      {
+       "write": "$\\dfrac{AD}{AC}=\\dfrac{AE}{AB}=\\dfrac{DE}{BC}$",
+       "at": "Thalès"
+      }
+     ]
+    },
+    {
+     "say": "En remplaçant par les valeurs connues, on obtient 3,2 sur 5 égale DE sur 3,75.",
+     "do": [
+      {
+       "write": "$\\dfrac{3{,}2}{5}=\\dfrac{DE}{3{,}75}$",
+       "at": "remplaçant"
+      }
+     ]
+    },
+    {
+     "say": "On en déduit que DE égale 3,75 fois 3,2, divisé par 5. Cela fait 2,4 centimètres.",
+     "do": [
+      {
+       "write": "$DE=\\dfrac{3{,}75\\times 3{,}2}{5}=2{,}4$ cm",
+       "at": "déduit"
+      },
+      {
+       "emph": "last",
+       "text": "DE = 2,4 cm",
+       "at": "Cela"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Question 3",
+   "short": "3",
+   "goal": "Réciproque de Thalès",
+   "beats": [
+    {
+     "say": "Question trois. Les droites MN et BC sont-elles parallèles ? On ne le sait pas encore. On va comparer deux rapports : AM sur AC, et AN sur AB.",
+     "do": [
+      {
+       "fig": "seg",
+       "a": "M",
+       "b": "N",
+       "role": "aux",
+       "at": "comparer"
+      },
+      {
+       "write": "$(MN)\\parallel(BC)$ ?",
+       "at": "parallèles"
+      }
+     ]
+    },
+    {
+     "say": "D'une part, AM sur AC égale 4 sur 5, soit 0,8.",
+     "do": [
+      {
+       "write": "$\\dfrac{AM}{AC}=\\dfrac{4}{5}=0{,}8$",
+       "at": "D'une part"
+      }
+     ]
+    },
+    {
+     "say": "D'autre part, AN sur AB égale 5 sur 6,25, soit aussi 0,8.",
+     "do": [
+      {
+       "write": "$\\dfrac{AN}{AB}=\\dfrac{5}{6{,}25}=0{,}8$",
+       "at": "D'autre part"
+      }
+     ]
+    },
+    {
+     "say": "Les deux rapports sont égaux. De plus, les points A, M, C d'une part, et A, N, B d'autre part, sont alignés dans le même ordre. D'après la réciproque du théorème de Thalès, les droites MN et BC sont parallèles.",
+     "do": [
+      {
+       "fig": "par",
+       "a": "M",
+       "b": "N",
+       "role": "key",
+       "n": 1,
+       "at": "réciproque"
+      },
+      {
+       "fig": "par",
+       "a": "B",
+       "b": "C",
+       "role": "key",
+       "n": 1,
+       "at": "réciproque"
+      },
+      {
+       "write": "!!$(MN)\\parallel(BC)$!!",
+       "at": "parallèles"
+      },
+      {
+       "emph": "last",
+       "text": "(MN) ∥ (BC)",
+       "at": "parallèles"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bilan",
+   "short": "Bilan",
+   "goal": "À retenir",
+   "beats": [
+    {
+     "say": "Pour résumer : le triangle ABC est rectangle en C ; les droites BC et DE sont parallèles ; DE mesure 2,4 centimètres ; et les droites MN et BC sont bien parallèles.",
+     "do": [
+      {
+       "tip": "$ABC$ rectangle en $C$ · $DE=2{,}4$ cm · $(MN)\\parallel(BC)$",
+       "at": "résumer",
+       "hold": 8
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "verifications": [
+  {
+   "label": "AB² = 6,25²",
+   "type": "valeur",
+   "expr": "(25/4)^2",
+   "vaut": "625/16",
+   "affiche": "AB^2=6{,}25^2=39{,}0625"
+  },
+  {
+   "label": "BC² = 3,75²",
+   "type": "valeur",
+   "expr": "(15/4)^2",
+   "vaut": "225/16",
+   "affiche": "3{,}75^2"
+  },
+  {
+   "label": "AC² + BC² = 39,0625",
+   "type": "valeur",
+   "expr": "5^2+(15/4)^2",
+   "vaut": "625/16",
+   "affiche": "=25+14{,}0625=39{,}0625"
+  },
+  {
+   "label": "réciproque de Pythagore : AB² = AC² + BC²",
+   "type": "egal",
+   "a": "(25/4)^2",
+   "b": "5^2+(15/4)^2"
+  },
+  {
+   "label": "DE = BC × AD / AC",
+   "type": "valeur",
+   "expr": "(15/4)*(16/5)/5",
+   "vaut": "12/5",
+   "nom": "DE",
+   "affiche": "=2{,}4"
+  },
+  {
+   "label": "DE en décimal",
+   "type": "numerique",
+   "expr": "3.75*3.2/5",
+   "vaut": "2.4",
+   "tol": 1e-09
+  },
+  {
+   "label": "AD / AC = 3,2 / 5",
+   "type": "valeur",
+   "expr": "(16/5)/5",
+   "vaut": "16/25"
+  },
+  {
+   "label": "AM / AC = 0,8",
+   "type": "numerique",
+   "expr": "4/5",
+   "vaut": "0.8",
+   "tol": 1e-09,
+   "affiche": "\\frac{4}{5}=0{,}8"
+  },
+  {
+   "label": "AN / AB = 0,8",
+   "type": "numerique",
+   "expr": "5/(25/4)",
+   "vaut": "0.8",
+   "tol": 1e-09,
+   "affiche": "\\frac{5}{6{,}25}=0{,}8"
+  },
+  {
+   "label": "les deux rapports sont égaux",
+   "type": "egal",
+   "a": "4/5",
+   "b": "5/(25/4)"
+  },
+  {
+   "label": "figure : AC = 5",
+   "type": "distance",
+   "A": [
+    5,
+    0
+   ],
+   "B": [
+    0,
+    0
+   ],
+   "vaut": "5"
+  },
+  {
+   "label": "figure : BC = 3,75",
+   "type": "distance",
+   "A": [
+    0,
+    "15/4"
+   ],
+   "B": [
+    0,
+    0
+   ],
+   "vaut": "15/4"
+  },
+  {
+   "label": "figure : AB = 6,25",
+   "type": "distance",
+   "A": [
+    5,
+    0
+   ],
+   "B": [
+    0,
+    "15/4"
+   ],
+   "vaut": "25/4"
+  },
+  {
+   "label": "figure : AD = 3,2",
+   "type": "distance",
+   "A": [
+    5,
+    0
+   ],
+   "B": [
+    "9/5",
+    0
+   ],
+   "vaut": "16/5"
+  },
+  {
+   "label": "figure : DE = 2,4",
+   "type": "distance",
+   "A": [
+    "9/5",
+    0
+   ],
+   "B": [
+    "9/5",
+    "12/5"
+   ],
+   "vaut": "12/5"
+  },
+  {
+   "label": "figure : E est sur [AB]",
+   "type": "valeur",
+   "expr": "(5-9/5)*(15/4)/5",
+   "vaut": "12/5"
+  },
+  {
+   "label": "figure : AM = 4",
+   "type": "distance",
+   "A": [
+    5,
+    0
+   ],
+   "B": [
+    1,
+    0
+   ],
+   "vaut": "4"
+  },
+  {
+   "label": "figure : AN = 5",
+   "type": "distance",
+   "A": [
+    5,
+    0
+   ],
+   "B": [
+    1,
+    3
+   ],
+   "vaut": "5"
+  },
+  {
+   "label": "figure : N est sur [AB]",
+   "type": "valeur",
+   "expr": "(5-1)*(15/4)/5",
+   "vaut": "3"
+  }
+ ]
+}
