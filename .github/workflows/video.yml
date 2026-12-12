@@ -67,8 +67,16 @@ jobs:
 
       - name: Installer les outils (ffmpeg, voix, calcul formel)
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg espeak-ng
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            for essai in 1 2 3; do
+              sudo apt-get update -q || true
+              sudo apt-get install -y -q ffmpeg && break
+              echo "Installation de ffmpeg : essai $essai échoué, nouvel essai dans 20 s"
+              sleep 20
+            done
+          fi
+          command -v ffmpeg || { echo "ffmpeg n'a pas pu être installé (serveur de paquets indisponible) : relancez dans quelques minutes."; exit 1; }
+          if [ "$VOIX" = "espeak" ]; then sudo apt-get install -y -q espeak-ng; fi
           python -m pip install --quiet edge-tts sympy requests
 
       - name: Tests automatiques de l'adaptation française
