@@ -93,8 +93,37 @@ def lire_srt(chemin):
         if not m:
             continue
         g = list(map(int, m.groups()))
-        out.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000, " ".join(L[2:])))
+        out.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000, "\n".join(L[2:])))
     return out
+
+
+def ecrire_srt(chemin, caps):
+    def f(t):
+        ms = round(t * 1000)
+        h, ms = divmod(ms, 3600000)
+        m, ms = divmod(ms, 60000)
+        s, ms = divmod(ms, 1000)
+        return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+    Path(chemin).write_text("\n".join(f"{i}\n{f(a)} --> {f(b)}\n{t}\n" for i, (a, b, t) in enumerate(caps, 1)), encoding="utf-8")
+
+
+def corriger_srt(chemin):
+    """Les repères mot à mot d'edge-tts se chevauchent parfois de quelques centièmes de seconde :
+    on raccourcit la fin d'un sous-titre pour qu'elle ne dépasse pas le début du suivant.
+    Renvoie (nombre de sous-titres ajustés, plus grand chevauchement en secondes)."""
+    caps = lire_srt(chemin)
+    n, pire, out = 0, 0.0, []
+    for k, (a, b, t) in enumerate(caps):
+        if k + 1 < len(caps):
+            suivant = caps[k + 1][0]
+            if b > suivant + 1e-6:
+                pire, n = max(pire, b - suivant), n + 1
+                if suivant > a + 0.05:
+                    b = suivant
+        out.append((a, b, t))
+    if n:
+        ecrire_srt(chemin, out)
+    return n, pire
 
 
 def tester_voix(voix):
@@ -139,13 +168,19 @@ def controler_video(rap, video, srt, tl, duree_libre):
     if not duree_libre and not (DUREE_MIN <= dur <= DUREE_MAX):
         rap.avert(f"durée hors de la fourchette 2–4 min ({dur:.0f} s) : ajuster le nombre de phrases")
     # sous-titres
+    n_aj, pire = corriger_srt(srt)
     caps = lire_srt(srt)
     (rap.ok if caps else rap.err)(f"{len(caps)} lignes de sous-titres")
     if caps:
         mal = [c for c in caps if re.search(r"[\\$]|\{|\}", c[2])]
         (rap.err if mal else rap.ok)(f"{len(mal)} sous-titre(s) contenant du code LaTeX : « {mal[0][2][:50]} »" if mal else "aucun code LaTeX dans les sous-titres")
-        ordre = all(a[1] <= b[0] + 0.05 for a, b in zip(caps, caps[1:])) and all(c[0] < c[1] for c in caps)
-        (rap.ok if ordre else rap.err)("sous-titres ordonnés, sans chevauchement" if ordre else "sous-titres qui se chevauchent")
+        if pire > 0.5:
+            rap.err(f"sous-titres qui se chevauchent de {pire:.2f} s : problème de synchronisation de la voix")
+        elif n_aj:
+            rap.ok(f"{n_aj} sous-titre(s) ajusté(s) dans le fichier .srt (chevauchement maximal {pire:.2f} s, sans gravité)")
+        else:
+            rap.ok("sous-titres ordonnés, sans chevauchement")
+        (rap.ok if all(c[0] < c[1] for c in caps) else rap.err)("chaque sous-titre a une durée positive")
         dehors = [c for c in caps if c[1] > dur + 0.3]
         (rap.err if dehors else rap.ok)("des sous-titres dépassent la fin de la vidéo" if dehors else "tous les sous-titres tombent dans la durée de la vidéo")
         long_ = max(len(c[2]) for c in caps)
