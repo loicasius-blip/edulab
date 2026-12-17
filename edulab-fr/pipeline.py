@@ -280,6 +280,15 @@ def main():
     env = dict(os.environ, PY=sys.executable, FFMPEG=os.environ.get("FFMPEG", shutil.which("ffmpeg") or "ffmpeg"))
     rap.ecrire("\n[3-4] Construction, voix, contrôle de mise en page" + ("" if sans_video else " et rendu vidéo (plusieurs minutes)…"))
     r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    if r.returncode == 3 and not a.tolerer:
+        # code 3 = avertissements : si la mise en page elle-même est correcte (rapport vide), seuls des repères
+        # de synchronisation manquent : on poursuit (ils sont signalés dans le rapport) au lieu de bloquer la vidéo.
+        try:
+            defauts = json.loads((travail / "check" / "report.json").read_text(encoding="utf-8")).get("report", [])
+        except Exception:
+            defauts = None
+        if defauts == []:
+            r = subprocess.run(cmd + ["--force"], env=env, capture_output=True, text=True)
     sys.stderr.write("\n".join(l for l in re.sub(r"\r[^\n]*", "", r.stderr).splitlines() if not re.match(r"TTS \d+/\d+", l))[-1500:] if r.returncode else "")
     try:
         resume = json.loads(r.stdout[r.stdout.index("{"):])

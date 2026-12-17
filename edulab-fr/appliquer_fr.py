@@ -153,6 +153,37 @@ PATCHES = [
     # ---- correctif : la lueur (filtre SVG) rendait invisibles les segments parfaitement verticaux ou horizontaux
     ("lesson/engine/themes.js", '<filter id="svGlow" x="-30%" y="-30%" width="160%" height="160%">',
                                 '<filter id="svGlow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1100" height="900">'),
+    # ---- énoncé : les actions (« do ») de l'introduction sont conservées (points qui s'allument pendant la lecture)
+    ("lesson/scripts/compile.mjs",
+     "beats: intro.map((seg) => ({ say: seg.say, speak: seg.speak, pause: seg.pause, show: seg.show })),",
+     "beats: intro.map((seg) => ({ say: seg.say, speak: seg.speak, pause: seg.pause, show: seg.show, do: seg.do })),"),
+    # ---- figures : croix sur les points (extra: {"mark": "cross"}) et points qui s'allument (dot + role)
+    ("lesson/engine/figure.js",
+     "    (spec.extra || []).forEach(addPoint);\n",
+     "    (spec.extra || []).forEach(addPoint);\n"
+     "    const crossPts = new Set((spec.extra || []).filter((e) => e.mark === 'cross').map((e) => e.name));\n"),
+    ("lesson/engine/figure.js",
+     "            const q = S(o.p);\n"
+     "            svg += `<circle cx=\"${q[0].toFixed(1)}\" cy=\"${q[1].toFixed(1)}\" r=\"${(5 * back(p)).toFixed(2)}\" fill=\"${o.role && roles[o.role] ? roles[o.role].c : theme.dot}\"/>`;\n",
+     "            const q = S(o.p), lit = o.role && roles[o.role], col = lit ? roles[o.role].c : theme.dot;\n"
+     "            if (crossPts.has(o.p)) {\n"
+     "              const k = 6.5 * back(p), g = lit ? ' filter=\"url(#svGlow)\"' : '';\n"
+     "              svg += `<path d=\"M${(q[0] - k).toFixed(1)},${(q[1] - k).toFixed(1)}L${(q[0] + k).toFixed(1)},${(q[1] + k).toFixed(1)}M${(q[0] - k).toFixed(1)},${(q[1] + k).toFixed(1)}L${(q[0] + k).toFixed(1)},${(q[1] - k).toFixed(1)}\" stroke=\"${col}\" stroke-width=\"${lit ? 3.6 : 2.6}\" stroke-linecap=\"round\" fill=\"none\"${g}/>`;\n"
+     "            } else {\n"
+     "              svg += `<circle cx=\"${q[0].toFixed(1)}\" cy=\"${q[1].toFixed(1)}\" r=\"${((lit ? 8 : 5) * back(p)).toFixed(2)}\" fill=\"${col}\"${lit ? ' filter=\"url(#svGlow)\"' : ''}/>`;\n"
+     "            }\n"),
+    # ---- angle droit : taille réglable (déjà dans le moteur : size) et lueur quand il est mis en valeur (role key)
+    ("lesson/engine/figure.js",
+     "stroke-width=\"1.6\" opacity=\"${0.75 * e}\"/>`;",
+     "stroke-width=\"${o.role === 'key' ? 3 : 1.6}\" opacity=\"${(o.role === 'key' ? 1 : 0.75) * e}\"${o.role === 'key' ? ' filter=\"url(#svGlow)\"' : ''}/>`;"),
+    # ---- texte sur la figure : taille réglable (ex. point d'interrogation)
+    ("lesson/engine/figure.js",
+     "font-size=\"${theme.labelSize * 0.8}\" fill=\"${R.c}\" opacity=\"${e}\">${esc(o.text)}</text>`;",
+     "font-size=\"${o.size || theme.labelSize * 0.8}\" fill=\"${R.c}\" opacity=\"${e}\">${esc(o.text)}</text>`;"),
+    # ---- deux couleurs supplémentaires pour repérer les rapports égaux (style laboratoire) : r1 corail, r2 menthe
+    ("lesson/engine/themes.js",
+     "key: { c: '#ffd166', w: 4.5, glow: 1 }, axis: { c: '#7d8696', w: 1.8 },",
+     "key: { c: '#ffd166', w: 4.5, glow: 1 }, r1: { c: '#ff7b72', w: 4.5, glow: 1 }, r2: { c: '#5eead4', w: 4.5, glow: 1 }, axis: { c: '#7d8696', w: 1.8 },"),
     # ---- navigateur : chemin personnalisé possible (tests locaux)
     ("lesson/scripts/browser.mjs", "export async function launch() {\n",
      "export async function launch() {\n"
