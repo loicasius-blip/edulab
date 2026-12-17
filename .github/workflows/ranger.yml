@@ -17,6 +17,11 @@ jobs:
       - name: Ranger les fichiers
         run: |
           mkdir -p edulab-fr/overlay edulab-fr/tests exercices
+          # Les navigateurs ajoutent « (1) », « (2) »… quand un fichier du même nom existe déjà : on retire ce suffixe.
+          find . -maxdepth 1 -type f -regextype posix-extended -regex '\./.* \([0-9]+\)\.[A-Za-z0-9]+' | sed 's|^\./||' | sort -V | while IFS= read -r f; do
+            base=$(printf '%s' "$f" | sed -E 's/ \([0-9]+\)(\.[A-Za-z0-9]+)$/\1/')
+            git mv -f "$f" "$base" && echo "renommé : $f -> $base"
+          done
           deplacer() { if [ -f "$1" ]; then git mv -f "$1" "$2" && echo "rangé : $1 -> $2"; fi; return 0; }
           for f in speak.mjs pron.py; do deplacer "$f" "edulab-fr/overlay/$f"; done
           for f in parole.test.mjs test_tts_fr.py test_verifier.py; do deplacer "$f" "edulab-fr/tests/$f"; done
@@ -37,4 +42,6 @@ jobs:
           for f in edulab-fr/overlay/speak.mjs edulab-fr/overlay/pron.py edulab-fr/tests/parole.test.mjs edulab-fr/tests/test_tts_fr.py edulab-fr/tests/test_verifier.py edulab-fr/appliquer_fr.py edulab-fr/pipeline.py edulab-fr/verifier.py edulab-fr/prononciations.json exercices/diagnostic.json exercices/exemple-animation-geometrie.json exercices/exemple-tableau-equation.json exercices/brevet-pythagore-thales.json skills/edu-math-video/lesson/scripts/make.mjs; do
             if [ -f "$f" ]; then echo "OK      $f"; else echo "MANQUE  $f"; missing=1; fi
           done
+          grep -q "crossPts" edulab-fr/appliquer_fr.py && echo "OK      appliquer_fr.py est la dernière version" || { echo "ANCIEN  appliquer_fr.py n'est pas la dernière version"; missing=1; }
+          grep -q '"mark": "cross"' exercices/brevet-pythagore-thales.json && echo "OK      l'exercice du brevet est la dernière version" || { echo "ANCIEN  l'exercice du brevet n'est pas la dernière version"; missing=1; }
           exit ${missing:-0}
