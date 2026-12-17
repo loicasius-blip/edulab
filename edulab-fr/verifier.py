@@ -168,7 +168,7 @@ def contradictions(lecon, texte):
     trouvees = []
     for nom, vals in permis.items():
         rx = re.compile(r"(?<![\w\\.])" + re.escape(nom) + r"=(-?\d+(?:(?:\{,\}|[.,])\d+)?)"
-                        r"(?: ?(?:cm|mm|dm|km|kg|mg|ml|cl|min|[mgLhs°%]))?(?![\w^/\\])")
+                        r"(?: ?(?:cm|mm|dm|km|kg|mg|ml|cl|min|[mgLhs°%]))?(?![\w^/\\]|\{,\}\d|[.,]\d)")
         for m in rx.finditer(texte):
             n = _nombre(m.group(1))
             if n is None or not any(egaux(n, a) for a in vals):
