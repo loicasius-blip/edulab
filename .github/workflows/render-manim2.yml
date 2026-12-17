@@ -21,15 +21,18 @@ jobs:
       - name: Récupérer les fichiers du dépôt
         uses: actions/checkout@v4
 
-      - name: Identifier le script à compiler
-        id: detect
-        run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            echo "FILE=${{ github.event.inputs.fichier_scene }}" >> $GITHUB_OUTPUT
-          else
-            CHANGED=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'scenes/*.py' | head -n 1)
-            echo "FILE=$CHANGED" >> $GITHUB_OUTPUT
-          fi
+    - name: Identifier le script à compiler
+    id: detect
+    run: |
+      if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+        echo "FILE=${{ github.event.inputs.fichier_scene }}" >> $GITHUB_OUTPUT
+      else
+        CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'scenes/*.py' 2>/dev/null | head -n 1)
+        if [ -z "$CHANGED" ]; then
+          CHANGED=$(ls scenes/*.py 2>/dev/null | head -n 1)
+        fi
+        echo "FILE=$CHANGED" >> $GITHUB_OUTPUT
+      fi
 
       - name: Compiler l'animation en MP4 (Haute Qualité 1080p)
         run: |
