@@ -1,0 +1,44 @@
+name: Rendu Vidéo Manim
+
+on:
+  push:
+    paths:
+      - 'scenes/*.py'
+  workflow_dispatch:
+    inputs:
+      fichier_scene:
+        description: 'Chemin du script Python (ex: scenes/demo.py)'
+        required: true
+        default: 'scenes/demo.py'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    container:
+      image: manimcommunity/manim:stable
+
+    steps:
+      - name: Récupérer les fichiers du dépôt
+        uses: actions/checkout@v4
+
+      - name: Identifier le script à compiler
+        id: detect
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            echo "FILE=${{ github.event.inputs.fichier_scene }}" >> $GITHUB_OUTPUT
+          else
+            CHANGED=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'scenes/*.py' | head -n 1)
+            echo "FILE=$CHANGED" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Compiler l'animation en MP4 (Haute Qualité 1080p)
+        run: |
+          echo "Rendu de ${{ steps.detect.outputs.FILE }}"
+          manim -qh "${{ steps.detect.outputs.FILE }}"
+
+      - name: Publier la vidéo MP4 téléchargeable
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-manim-${{ github.run_number }}
+          path: media/videos/**/*.mp4
+          retention-days: 30
